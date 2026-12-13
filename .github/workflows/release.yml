@@ -18,7 +18,7 @@ jobs:
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != manifest v$v"; exit 1; }
       - name: Build the HACS zip
         run: cd custom_components/signed_webhook && zip -r ../../signed_webhook.zip .
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: signed_webhook.zip
           generate_release_notes: true
