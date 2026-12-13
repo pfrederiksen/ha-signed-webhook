@@ -1,0 +1,27 @@
+send:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: signed_webhook
+    payload:
+      required: true
+      example: '{"event": "new_device", "name": "Garage sensor"}'
+      selector:
+        object:
+    force:
+      required: false
+      default: false
+      selector:
+        boolean:
+    cooldown:
+      required: false
+      example: 300
+      selector:
+        number:
+          min: 0
+          max: 86400
+          step: 1
+          unit_of_measurement: s
+          mode: box

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Signed Webhook for Home Assistant</title>
+  <desc id="d">A house icon sends a lock-sealed message to a cloud endpoint.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2540"/>
+      <stop offset="1" stop-color="#18bcf2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 190 L270 120 L350 190"/>
+    <path d="M210 176 V236 H330 V176"/>
+    <path d="M400 178 H800" stroke-dasharray="4 26" stroke-width="8"/>
+    <path d="M770 150 L810 178 L770 206"/>
+    <path d="M900 214 H1090 a40 40 0 0 0 0 -80 a56 56 0 0 0 -108 -14 a46 46 0 0 0 -82 34 a30 30 0 0 0 0 60 z"/>
+  </g>
+  <g transform="translate(520 112)">
+    <rect x="0" y="40" width="110" height="82" rx="14" fill="#ffd54a"/>
+    <path d="M22 40 V26 a33 33 0 0 1 66 0 V40" fill="none" stroke="#ffd54a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="55" cy="76" r="10" fill="#0b2540"/>
+    <rect x="51" y="82" width="8" height="22" rx="3" fill="#0b2540"/>
+  </g>
+</svg>

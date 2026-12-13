@@ -1,0 +1,130 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a signed webhook target",
+        "description": "Each target is one destination URL with its own secret and cooldown. The secret is used to sign every request with HMAC-SHA256.",
+        "data": {
+          "name": "Name",
+          "url": "Webhook URL",
+          "secret": "Signing secret",
+          "cooldown": "Cooldown (seconds)"
+        },
+        "data_description": {
+          "name": "A label for this target, for example the service it posts to.",
+          "url": "The full http(s) URL that receives the POST request. Treat it as a secret if it contains a token.",
+          "secret": "Shared secret used to sign requests. Use at least 16 random characters.",
+          "cooldown": "Minimum seconds between successful deliveries. 0 turns the cooldown off."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure target",
+        "description": "Change the URL or rotate the secret. Leave the secret empty to keep the current one.",
+        "data": {
+          "url": "Webhook URL",
+          "secret": "New signing secret"
+        },
+        "data_description": {
+          "url": "The full http(s) URL that receives the POST request.",
+          "secret": "Leave empty to keep the current secret."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a name.",
+      "invalid_url": "Enter a valid http:// or https:// URL.",
+      "secret_too_short": "The secret must be at least 16 characters long."
+    },
+    "abort": {
+      "already_configured": "A target with this name already exists.",
+      "reconfigure_successful": "The target was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Signed webhook options",
+        "data": {
+          "signature_format": "Signature format",
+          "signature_header": "Signature header",
+          "timestamp_header": "Timestamp header",
+          "cooldown": "Cooldown (seconds)",
+          "timeout": "Request timeout (seconds)",
+          "verify_ssl": "Verify TLS certificate"
+        },
+        "data_description": {
+          "signature_format": "How the signature is placed on the request. See the signing guide.",
+          "signature_header": "Name of the header that carries the signature.",
+          "timestamp_header": "Only used by the separate timestamp header format.",
+          "cooldown": "Minimum seconds between successful deliveries. 0 turns the cooldown off.",
+          "timeout": "Seconds to wait for the receiver before giving up.",
+          "verify_ssl": "Turn off only for receivers with a self-signed certificate."
+        }
+      }
+    },
+    "error": {}
+  },
+  "selector": {
+    "signature_format": {
+      "options": {
+        "timestamped": "Timestamped (t=<unix>,v1=<hex>)",
+        "timestamp_header": "Signature plus separate timestamp header",
+        "body_only": "Body only (sha256=<hex>, no replay protection)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_sent": {
+        "name": "Last delivery"
+      },
+      "last_http_status": {
+        "name": "Last HTTP status"
+      },
+      "deliveries_sent": {
+        "name": "Deliveries sent"
+      },
+      "deliveries_skipped": {
+        "name": "Deliveries skipped (cooldown)"
+      },
+      "deliveries_failed": {
+        "name": "Deliveries failed"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send webhook",
+      "description": "Signs a JSON payload with the target's secret and POSTs it, unless the target's cooldown is active.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Target",
+          "description": "The webhook target to send to."
+        },
+        "payload": {
+          "name": "Payload",
+          "description": "JSON object to send as the request body."
+        },
+        "force": {
+          "name": "Ignore cooldown",
+          "description": "Send even if the cooldown is active."
+        },
+        "cooldown": {
+          "name": "Cooldown override",
+          "description": "Cooldown in seconds for this call only, instead of the target's setting."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_target": {
+      "message": "The selected webhook target does not exist."
+    },
+    "target_not_loaded": {
+      "message": "The webhook target {target} is not loaded."
+    },
+    "delivery_failed": {
+      "message": "Delivery to {target} failed: {detail}."
+    }
+  }
+}

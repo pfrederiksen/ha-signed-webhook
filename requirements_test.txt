@@ -1,0 +1,4 @@
+# Test dependencies. Home Assistant, pytest and the HTTP mock come from
+# pytest-homeassistant (see requirements_ha_latest.txt); do not list them here.
+pytest-cov
+ruff==0.17.6

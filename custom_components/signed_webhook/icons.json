@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "last_sent": {"default": "mdi:webhook"},
+      "last_http_status": {"default": "mdi:http"},
+      "deliveries_sent": {"default": "mdi:send-check"},
+      "deliveries_skipped": {"default": "mdi:timer-sand"},
+      "deliveries_failed": {"default": "mdi:send-alert"}
+    }
+  },
+  "services": {
+    "send": {"service": "mdi:webhook"}
+  }
+}

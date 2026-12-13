@@ -1,0 +1,12 @@
+{
+  "domain": "signed_webhook",
+  "name": "Signed Webhook",
+  "codeowners": ["@pfrederiksen"],
+  "config_flow": true,
+  "documentation": "https://github.com/pfrederiksen/ha-signed-webhook",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/pfrederiksen/ha-signed-webhook/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
