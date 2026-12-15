@@ -67,9 +67,9 @@
   "selector": {
     "signature_format": {
       "options": {
-        "timestamped": "Timestamped (t=<unix>,v1=<hex>)",
+        "timestamped": "Timestamped (t=timestamp, v1=hmac)",
         "timestamp_header": "Signature plus separate timestamp header",
-        "body_only": "Body only (sha256=<hex>, no replay protection)"
+        "body_only": "Body only (sha256=hmac, no replay protection)"
       }
     }
   },
