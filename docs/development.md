@@ -35,4 +35,4 @@ Coverage must stay at or above 90 %.
 ## Release
 
 1. Update `version` in `manifest.json` and add a `CHANGELOG.md` entry.
-2. Tag `vX.Y.Z` and push the tag. The release workflow attaches a zip for HACS.
+2. Tag `vX.Y.Z` and push the tag. The release workflow attaches a zip for the Marketplace and HACS.

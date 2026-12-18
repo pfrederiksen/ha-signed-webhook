@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Add manifest categories and connectivity.
+- Add a 512x512 brand icon.
+- Document installation through the Home Assistant Marketplace.
+
 ## 0.1.1
 
 - Fix Hassfest translation labels.

@@ -2,7 +2,7 @@
 
 ## 1. Install
 
-Add the repository to HACS as a custom **Integration** (or copy `custom_components/signed_webhook` into your config folder) and restart Home Assistant.
+Add the repository as a custom **Integration** in the Home Assistant **Marketplace** (**Settings → Marketplace**, Home Assistant 2026.11 and newer) or in HACS on older versions. You can also copy `custom_components/signed_webhook` into your config folder. Then restart Home Assistant.
 
 ## 2. Pick a secret
 

@@ -6,6 +6,7 @@
 
 [![Tests](https://github.com/pfrederiksen/ha-signed-webhook/actions/workflows/test.yml/badge.svg)](https://github.com/pfrederiksen/ha-signed-webhook/actions/workflows/test.yml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=pfrederiksen&repository=ha-signed-webhook&category=integration)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Send **HMAC-SHA256 signed** outbound webhooks from Home Assistant, with a **per-target cooldown** that collapses bursts of events into a single call and **delivery statistics** you can graph.
@@ -24,9 +25,11 @@ Home Assistant's built-in `rest_command` can POST JSON, but it cannot compute a 
 
 ## Install
 
-### HACS (custom repository)
+Home Assistant 2026.11 and newer includes the **Marketplace** (**Settings → Marketplace**), which replaced HACS and reads the same catalog. On older versions, use HACS.
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/pfrederiksen/ha-signed-webhook` as an **Integration**.
+### Marketplace or HACS (custom repository)
+
+1. Use the **Open in Marketplace** badge above, or open **Settings → Marketplace** (or HACS) → ⋮ → **Custom repositories** and add `https://github.com/pfrederiksen/ha-signed-webhook` as an **Integration**.
 2. Install **Signed Webhook** and restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Signed Webhook**.
 
