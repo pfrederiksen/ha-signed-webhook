@@ -142,13 +142,17 @@ class SignedWebhookConfigFlow(ConfigFlow, domain=DOMAIN):
             elif len(new_secret) < MIN_SECRET_LENGTH:
                 errors[CONF_SECRET] = "secret_too_short"
             else:
-                return self.async_update_reload_and_abort(
+                # The update listener in __init__.py reloads the entry, so only
+                # update it here; reloading as well would reload it twice.
+                self.hass.config_entries.async_update_entry(
                     entry,
-                    data_updates={
+                    data={
+                        **entry.data,
                         CONF_URL: user_input[CONF_URL].strip(),
                         CONF_SECRET: new_secret,
                     },
                 )
+                return self.async_abort(reason="reconfigure_successful")
 
         schema = vol.Schema(
             {

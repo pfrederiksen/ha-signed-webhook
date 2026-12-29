@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from unittest.mock import patch
+
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -125,3 +127,41 @@ async def test_options_flow(hass: HomeAssistant, setup_entry) -> None:
         CONF_TIMEOUT: 5,
         CONF_VERIFY_SSL: False,
     }
+
+
+async def test_reconfigure_reloads_entry_once(
+    hass: HomeAssistant, setup_entry, caplog
+) -> None:
+    """Reconfigure leaves the single reload to the update listener."""
+    entry = await setup_entry()
+    result = await entry.start_reconfigure_flow(hass)
+    with patch.object(
+        hass.config_entries, "async_reload", wraps=hass.config_entries.async_reload
+    ) as reload:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_URL: "https://other.example.test/h"}
+        )
+        await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_URL] == "https://other.example.test/h"
+    assert reload.await_count == 1
+    assert "update listener" not in caplog.text
+
+
+async def test_reconfigure_unchanged_does_not_reload(
+    hass: HomeAssistant, setup_entry
+) -> None:
+    """Submitting the same values leaves the loaded entry alone."""
+    entry = await setup_entry()
+    result = await entry.start_reconfigure_flow(hass)
+    with patch.object(
+        hass.config_entries, "async_reload", wraps=hass.config_entries.async_reload
+    ) as reload:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_URL: TEST_URL}
+        )
+        await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert reload.await_count == 0

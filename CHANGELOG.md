@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Reload a target only once after reconfigure, leaving the reload to the update listener.
+
 ## 0.1.2
 
 - Add manifest categories and connectivity.

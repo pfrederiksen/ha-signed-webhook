@@ -26,7 +26,7 @@ Open the target's **Configure** dialog.
 
 ## Reconfigure
 
-**Reconfigure** (three-dot menu on the target) changes the URL or rotates the secret. Leave the secret empty to keep the current one. The entry reloads automatically.
+**Reconfigure** (three-dot menu on the target) changes the URL or rotates the secret. Leave the secret empty to keep the current one. The entry reloads once when the URL or secret changes, and is left alone when nothing changed.
 
 ## Cooldown semantics
 
